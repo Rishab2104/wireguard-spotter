@@ -1,0 +1,21 @@
+[package]
+name = "wgspot"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Spots WireGuard tunnels on any UDP port, from a capture file or live traffic"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+etherparse = "0.21"
+pcap-file = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+# Only needed for `wgspot live`. They link against libpcap (Npcap on Windows).
+ctrlc = { version = "3", optional = true }
+pcap = { version = "2", optional = true }
+
+[features]
+live = ["dep:pcap", "dep:ctrlc"]
